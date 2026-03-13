@@ -1,8 +1,17 @@
-let texto = document.getElementById("texto");
-let botao = document.getElementById("btnAlterar");
+let inputItem = document.getElementById("item");
+let botao = document.getElementById("btnAdicionar");
+let lista = document.getElementById("lista");
 
 botao.addEventListener("click", function(){
 
-    texto.innerHTML = "Texto alterado com sucesso :)";
+    let textoItem = inputItem.value;
+
+    let novoItem = document.createElement("li");
+
+    novoItem.innerHTML = textoItem;
+
+    lista.appendChild(novoItem);
+
+    inputItem.value = "";
 
 });
