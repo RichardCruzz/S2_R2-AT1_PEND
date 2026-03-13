@@ -9,21 +9,33 @@ function exibirMensagem(texto, tipo) {
         mensagem.innerHTML = "";
     }, 3000);
 }
-
 botaoAdicionar.addEventListener("click", function() {
     const tarefa = inputTarefa.value.trim();
 
     if (tarefa === "") {
         exibirMensagem("Tarefa vazia!", "danger");
     } else {
-
         const li = document.createElement("li");
         li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+        const divTarefa = document.createElement("div");
+        divTarefa.className = "form-check";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "form-check-input me-2";
 
         const spanTarefa = document.createElement("span");
         spanTarefa.textContent = tarefa;
 
-     
+        checkbox.addEventListener("change", function() {
+            if (checkbox.checked) {
+                spanTarefa.classList.add("concluida");
+            } else {
+                spanTarefa.classList.remove("concluida");
+            }
+        });
+
         const btnRemover = document.createElement("button");
         btnRemover.className = "btn btn-danger btn-sm";
         btnRemover.textContent = "Remover";
@@ -33,13 +45,15 @@ botaoAdicionar.addEventListener("click", function() {
             exibirMensagem("Tarefa removida!", "success");
         });
 
-        li.appendChild(spanTarefa);
+        divTarefa.appendChild(checkbox);
+        divTarefa.appendChild(spanTarefa);
+        li.appendChild(divTarefa);
         li.appendChild(btnRemover);
 
         listaTarefas.appendChild(li);
 
         inputTarefa.value = "";
 
-        exibirMensagem("Tarefa adicionada com sucesso!", "success");
+        exibirMensagem("Sua tarefa foi adicionada com sucesso!", "success");
     }
 });
