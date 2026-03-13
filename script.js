@@ -1,11 +1,8 @@
-let nomeUsuario = document.getElementById("nome");
-let btn = document.getElementById("btnMostrar");
-let msg = document.getElementById("mensagem");
+let texto = document.getElementById("texto");
+let botao = document.getElementById("btnAlterar");
 
-btn.addEventListener("click", function(){
+botao.addEventListener("click", function(){
 
-    let nomeDigitado = nomeUsuario.value;
-
-    msg.innerHTML = "Saudações, " + nomeDigitado + ". Tenha um bom dia!";
+    texto.innerHTML = "Texto alterado com sucesso :)";
 
 });

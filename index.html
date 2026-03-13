@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mensagem</title>
+  <title>Altere o texto</title>
 
   <style>
+
     *{
       margin:0;
       padding:0;
@@ -36,20 +37,10 @@
       color:#333;
     }
 
-    label{
-      display:block;
-      margin-bottom:8px;
-      font-weight:bold;
+    #texto{
+      font-size:18px;
+      margin-bottom:25px;
       color:#555;
-      text-align:left;
-    }
-
-    input{
-      width:100%;
-      padding:12px;
-      border-radius:8px;
-      border:1px solid #ccc;
-      margin-bottom:20px;
     }
 
     button{
@@ -62,17 +53,11 @@
       font-size:16px;
       font-weight:bold;
       cursor:pointer;
+      transition:0.3s;
     }
 
     button:hover{
       background:#ff0000;
-    }
-
-    #mensagem{
-      margin-top:20px;
-      font-size:18px;
-      font-weight:bold;
-      color:#4959ea;
     }
 
   </style>
@@ -82,14 +67,15 @@
 
   <div class="container">
 
-    <h2>Usuário</h2>
+    <h2>Magia</h2>
 
-    <label for="nome">Nome de usuário</label>
-    <input type="text" id="nome" placeholder="Digite seu nome">
+    <p id="texto">
+      Clique abaixo para alterar o texto
+    </p>
 
-    <button id="btnMostrar">Clique aqui </button>
-
-    <p id="mensagem"></p>
+    <button id="btnAlterar">
+      🔘
+    </button>
 
   </div>
 
